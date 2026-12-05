@@ -1,0 +1,25 @@
+# ARC-1 文档
+
+> 请使用构建部署产物时对应的源码版本的文档。
+> 下面的网站和原始源码跟随 main 分支，可能描述尚未发布的变更。
+
+## 安全评审
+
+- [安全评审](https://docs.arc-1-mcp.com/security/)：数据流向哪里、适用谁的权限、客户自行决定哪些事项，以及一份可直接复用的决策记录。
+- [加固指南](https://docs.arc-1-mcp.com/security-guide/)：运维配置、依赖与版本核验，以及事件响应。
+
+## SAP BTP 安装与运维
+
+- [BTP 从这里开始](https://docs.arc-1-mcp.com/btp-overview/)：先选择拓扑，然后按其中的部署或运维链接继续。
+- [限制系统与客户端访问](https://docs.arc-1-mcp.com/multi-target-authorization/)：可选的按用户目标过滤，适用于系统多、团队分散的场景。它基于 IAM 授权，而不是自动发现 SAP 账号。先用静态角色起步，不需要改动 IAS。给受限用户分配之前先确认拦截确实生效。本地路径：docs_page/multi-target-authorization.md。
+
+在本地检出（checkout）中，请改为读取 docs_page/btp-overview.md。没有检出时，也可以使用
+[main 分支上的原始 Markdown](https://raw.githubusercontent.com/arc-mcp/arc-1/main/docs_page/btp-overview.md)。
+
+链接到的指南和示例请使用同一个版本。调研与规划不是随产品交付的配置项。
+输入项缺失、负责人交接和停止条件，请用 docs_page/btp-setup-worksheet.md。
+缺失的 landscape 输入项可以提出来要，但不要索要口令、令牌、私钥或原始服务绑定信息。
+标准访问方式受支持：它的配置取值就是 standard（或保持不设置）。
+目标过滤访问方式用 xsuaa-attribute。这两个是仅有的合法取值。不要仅仅因为
+正在升级就打开过滤。管理员诊断不等于目标执行授权；
+在过滤模式下，普通读者如果没有零个或一个已授权的活跃目标，就不会看到 SAPTargets。

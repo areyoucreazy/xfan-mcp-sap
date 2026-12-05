@@ -1,0 +1,152 @@
+site_name: ARC-1 — SAP ADT MCP Server（中文版）
+site_description: 企业级 SAP ABAP Development Tools MCP 代理。npm 包 + Docker 镜像、管理员安全控制，支持 Claude、Copilot 及其它 MCP 客户端。
+site_url: https://docs.arc-1-mcp.com/
+repo_url: https://github.com/arc-mcp/arc-1
+repo_name: arc-mcp/arc-1
+edit_uri: edit/main/docs_page/
+
+docs_dir: docs_page_zh
+
+validation:
+  nav:
+    omitted_files: warn
+  links:
+    anchors: warn
+
+theme:
+  name: material
+  custom_dir: overrides
+  palette:
+    # `media` = follow the OS light/dark setting on first visit; the toggle then pins a choice.
+    - media: '(prefers-color-scheme: light)'
+      scheme: default
+      primary: deep orange
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: '(prefers-color-scheme: dark)'
+      scheme: slate
+      primary: deep orange
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - announce.dismiss
+    - navigation.path
+    - navigation.sections
+    - navigation.top
+    - navigation.instant
+    - search.suggest
+    - search.highlight
+    - toc.follow
+    - content.code.copy
+    - content.code.annotate
+  icon:
+    repo: fontawesome/brands/github
+
+nav:
+  - Home: index.md
+  - Newsletter: newsletter.md
+  - Quickstart: quickstart.md
+  - Security:
+      - Security Review: security.md
+      - Hardening Guide: security-guide.md
+  - Agent Plugin: agent-plugin.md
+  - Install in Claude: install-in-claude.md
+  - Deployment:
+      - Overview: deployment.md
+      - SAP BTP - Start Here: btp-overview.md
+      - BTP Cloud Foundry: btp-cloud-foundry-deployment.md
+      - Docker: docker.md
+      - Multi-System Setup (Multi-Target): multi-target-setup.md
+      - Pinned PP Writes: multi-target-writes.md
+      - Other SAP Environments:
+          - BTP ABAP Environment: btp-abap-environment.md
+          - BTP ABAP Prerequisites (SAP side): btp-abap-prerequisites.md
+          - S/4HANA Public Cloud: s4hana-public-cloud.md
+      - Administration & Alternatives:
+          - BTP Administration: btp-administration.md
+          - Optional Setup Worksheet: btp-setup-worksheet.md
+          - Multi-Target Administration: multi-target-administration.md
+          - Best Practices: deployment-best-practices.md
+  - Auth & Permissions:
+      - Overview: enterprise-auth.md
+      - Authorization & Roles: authorization.md
+      - Restrict System and Client Access: multi-target-authorization.md
+      - XSUAA Setup: xsuaa-setup.md
+      - Principal Propagation: principal-propagation-setup.md
+      - BTP Destination Setup: btp-destination-setup.md
+      - Other Authentication Methods:
+          - API Key: api-key-setup.md
+          - OAuth / JWT: oauth-jwt-setup.md
+          - Experimental Local SSO (SAML bearer, no BTP): local-sso-experimental.md
+  - Using ARC-1:
+      - Tools Reference: tools.md
+      - Extensions (Custom Tools): extensions.md
+      - MCP Usage Guide: mcp-usage.md
+      - Open Objects in Your Editor: ide-integration.md
+      - SQL Notebook Authoring: sql-notebook-authoring.md
+      - Skills: skills.md
+      - More:
+          - Blog Series: blog-series.md
+  - Reference:
+      - Release Notes: release-notes.md
+      - Idea Roadmap: roadmap.md
+      - Configuration: configuration-reference.md
+      - Configuration Precedence: configuration-precedence.md
+      - SAP API Policy & Architecture: sap-api-policy-and-architecture.md
+      - vs SAP ABAP MCP Server: arc-1-vs-sap-abap-mcp-server.md
+      - Operations:
+          - Overview: operations.md
+          - Log Analysis: log-analysis.md
+          - Updating: updating.md
+          - Caching: caching.md
+          - Live Relations (Experimental): live-relations.md
+          - Rate Limiting: rate-limiting.md
+  - Development:
+      - Local Development: local-development.md
+      - Architecture: architecture.md
+      - More:
+          - CLI Guide: cli-guide.md
+          - Transport reviews: review-workflows.md
+          - Local Files in Codex: codex-file-source.md
+          - SAP Trial Setup: sap-trial-setup.md
+          - Authentication Test Process: auth-test-process.md
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+  - toc:
+      permalink: true
+      # 中文标题默认会被 Python-Markdown 的 ASCII 化 slugify 整段丢掉
+      # （"只读语法检查" → ""）。改用保留 Unicode 的版本。
+      slugify: !!python/name:zh_slugify.slugify
+
+plugins:
+  - search
+  - redirects:
+      redirect_maps:
+        multi-destination.md: multi-target-setup.md
+        # Legacy URL only; the retired project is not a supported deployment option.
+        multi-system-hub.md: btp-overview.md
+        phase4-btp-deployment.md: btp-cloud-foundry-deployment.md
+
+extra_javascript:
+  - javascripts/posthog.js
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+    - link: https://github.com/arc-mcp/arc-1
